@@ -4,9 +4,15 @@ Les deux fonctions renvoient un tableau au format LONG (voir docs/DATA_CONTRACT.
 colonnes ``date``, ``ticker``, ``adj_close``.
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
+import yfinance as yf
+from yfinance.exceptions import YFException
+
+
+class YahooError(Exception):
+    """Yahoo Finance n'a pas renvoye de donnees utilisables."""
 
 
 def load_sample(path: str) -> pd.DataFrame:
@@ -30,4 +36,26 @@ def fetch_yahoo(tickers: list[str], start: date, end: date) -> pd.DataFrame:
     Ne jamais appeler cette fonction dans les tests.
     Issue #6 (Mael).
     """
-    raise NotImplementedError
+    try:
+        # yfinance exclut la date de fin : on ajoute un jour pour la garder.
+        data = yf.download(
+            tickers,
+            start=start,
+            end=end + timedelta(days=1),
+            auto_adjust=False,
+            progress=False,
+        )
+    except (YFException, OSError) as error:
+        raise YahooError(f"Yahoo Finance ne repond pas : {error}") from error
+
+    if data is None or data.empty:
+        raise YahooError("Yahoo Finance a renvoye un tableau vide.")
+
+    prices = data["Adj Close"].dropna(axis="columns", how="all")
+    missing = [ticker for ticker in tickers if ticker not in prices.columns]
+    if missing:
+        raise YahooError(f"Aucune donnee Yahoo Finance pour : {', '.join(missing)}")
+
+    long_df = prices.rename_axis("date").reset_index()
+    long_df = long_df.melt(id_vars="date", var_name="ticker", value_name="adj_close").dropna()
+    return long_df.sort_values(["ticker", "date"]).reset_index(drop=True)

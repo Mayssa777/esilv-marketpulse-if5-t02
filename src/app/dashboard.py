@@ -1,7 +1,9 @@
 """Dashboard Dash de MarketPulse.
 
-Lancement : ``python -m src.app.dashboard`` (puis scripts/run.sh, issue #12).
+Lancement : ``./scripts/run.sh``, avec ``--sample`` pour les donnees d'exemple.
 """
+
+import argparse
 
 import pandas as pd
 import plotly.express as px
@@ -133,10 +135,10 @@ def create_app(prices: pd.DataFrame, source_label: str) -> Dash:
     return app
 
 
-def load_prices() -> tuple[pd.DataFrame, str]:
+def load_prices(source: str) -> tuple[pd.DataFrame, str]:
     """Charge les cours ; renvoie un tableau vide si aucune source ne repond."""
     try:
-        return get_prices()
+        return get_prices(source)
     except (OSError, ValueError) as error:
         print(f"Chargement impossible : {error}")
         return pd.DataFrame(), "aucune"
@@ -144,7 +146,11 @@ def load_prices() -> tuple[pd.DataFrame, str]:
 
 def main() -> None:
     """Charge les donnees, cree l'application et lance le serveur."""
-    prices, source_label = load_prices()
+    parser = argparse.ArgumentParser(description="Dashboard MarketPulse")
+    parser.add_argument("--sample", action="store_true", help="utiliser les données d'exemple")
+    args = parser.parse_args()
+
+    prices, source_label = load_prices("sample" if args.sample else "yahoo")
     create_app(prices, source_label).run()
 
 

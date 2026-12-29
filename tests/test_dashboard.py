@@ -124,9 +124,24 @@ def test_page_without_data_shows_a_message():
 
 
 def test_load_prices_returns_empty_table_on_error(monkeypatch):
-    def broken_source():
+    def broken_source(source):
         raise ValueError("Yahoo ne répond pas")
 
     monkeypatch.setattr(dashboard, "get_prices", broken_source)
-    prices, _ = dashboard.load_prices()
+    prices, _ = dashboard.load_prices("yahoo")
     assert prices.empty
+
+
+@pytest.mark.parametrize(("options", "source"), [([], "yahoo"), (["--sample"], "sample")])
+def test_sample_option_chooses_the_source(prices, monkeypatch, options, source):
+    calls = []
+
+    def fake_get_prices(name):
+        calls.append(name)
+        return prices, LABEL
+
+    monkeypatch.setattr(dashboard, "get_prices", fake_get_prices)
+    monkeypatch.setattr(dashboard.Dash, "run", lambda app: None)
+    monkeypatch.setattr("sys.argv", ["dashboard", *options])
+    dashboard.main()
+    assert calls == [source]

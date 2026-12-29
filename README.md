@@ -19,15 +19,30 @@ Projet final du module Python, Git et Linux (ESILV A4, groupe IF5, équipe T02).
 
 ## Installation
 
+Il faut Python 3.12 et un terminal Linux (ou un Codespace).
+
 ```bash
 git clone https://github.com/Mayssa777/esilv-marketpulse-if5-t02.git
 cd esilv-marketpulse-if5-t02
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
 ## Lancement
 
-À compléter (issue #12).
+```bash
+./scripts/run.sh            # cours Yahoo Finance
+./scripts/run.sh --sample   # données d'exemple, sans réseau
+```
+
+Ouvrir ensuite <http://127.0.0.1:8050> dans le navigateur. Dans un Codespace,
+ouvrir le port 8050 depuis l'onglet « Ports ». `Ctrl+C` arrête l'application.
+
+Si Yahoo Finance ne répond pas, l'application passe aux données d'exemple et
+l'affiche sur la page.
+
+Capture du dashboard : à ajouter.
 
 ## Tests et contrôles qualité
 

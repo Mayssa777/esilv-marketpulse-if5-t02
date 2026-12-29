@@ -1,7 +1,7 @@
 """Normalisation : passage au format large, alignement et contrôle qualité."""
 
 import pandas as pd
-
+from src.config import TICKERS
 
 def to_wide(long_df: pd.DataFrame) -> pd.DataFrame:
     """Passe du format long au format large.
@@ -23,7 +23,7 @@ def to_wide(long_df: pd.DataFrame) -> pd.DataFrame:
     wide_df = wide_df.sort_index()
     wide_df.columns.name = None
 
-    return wide_df
+        return wide_df.reindex(columns=TICKERS)
 
 
 def align_series(wide_df: pd.DataFrame) -> pd.DataFrame:

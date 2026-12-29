@@ -1,6 +1,7 @@
 """Normalisation : passage au format large, alignement et contrôle qualité."""
 
 import pandas as pd
+
 from src.config import TICKERS
 
 def to_wide(long_df: pd.DataFrame) -> pd.DataFrame:

@@ -1,5 +1,5 @@
 import pandas as pd
-
+from src.config import TICKERS
 from src.data.prepare import align_series, check_quality, to_wide
 
 
@@ -7,7 +7,7 @@ def test_to_wide_and_order():
     long_df = pd.DataFrame(
         {
             "date": ["2025-01-02", "2025-01-01", "2025-01-01", "2025-01-01"],
-            "ticker": ["A", "B", "INDICE", "A"],
+            "ticker": ["MSFT", "NVDA", "^IXIC", "MSFT"],
             "adj_close": [101.0, 200.0, 5000.0, 100.0],
         }
     )
@@ -16,7 +16,7 @@ def test_to_wide_and_order():
 
     assert wide.index.is_monotonic_increasing
     assert not wide.index.has_duplicates
-    assert list(wide.columns) == ["A", "B", "INDICE"]
+    assert list(wide.columns) == TICKERS
 
 
 def test_align_series_unaligned_and_missing_dates():

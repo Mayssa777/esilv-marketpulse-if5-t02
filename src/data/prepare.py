@@ -65,7 +65,8 @@ def check_quality(wide_df: pd.DataFrame) -> list[str]:
             invalid_count = int((series <= 0).sum())
             if invalid_count > 0:
                 issues.append(
-                    f"Valeurs négatives ou nulles : {invalid_count} valeur(s) <= 0 dans la colonne '{col}'."
+                    f"Valeurs négatives ou nulles : {invalid_count} valeur(s) <= 0 "
+                    f"dans la colonne '{col}'."
                 )
 
     return issues

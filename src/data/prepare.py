@@ -4,6 +4,7 @@ import pandas as pd
 
 from src.config import TICKERS
 
+
 def to_wide(long_df: pd.DataFrame) -> pd.DataFrame:
     """Passe du format long au format large.
 

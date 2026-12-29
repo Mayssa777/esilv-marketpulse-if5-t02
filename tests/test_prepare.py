@@ -1,4 +1,5 @@
 import pandas as pd
+
 from src.config import TICKERS
 from src.data.prepare import align_series, check_quality, to_wide
 

@@ -1,8 +1,5 @@
 # Cahier des charges initial
 
-> **Proposition à valider par l'équipe et par le prof.** L'univers, la période et
-> la question financière ci-dessous peuvent encore changer.
-
 ## 1. Équipe
 
 | Champ | Valeur |
@@ -11,7 +8,7 @@
 | Dépôt | <https://github.com/Mayssa777/esilv-marketpulse-if5-t02> |
 | Référent | Pierre-Lormel Riche (@vspilou) |
 | Date de rédaction | 28 décembre 2026 |
-| Statut | proposition, en attente de validation |
+| Statut | univers validé par le prof |
 
 | Membre | GitHub | Rôle |
 |---|---|---|

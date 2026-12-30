@@ -44,7 +44,11 @@ Les tests n'utilisent que des données locales : aucun accès réseau.
 
 ## Hypothèses financières
 
-À compléter (issue #14).
+ - **Clôture ajustée (`adj_close`)** : les prix utilisés pour les calculs de performance et d'indicateurs sont les cours de clôture ajustés (dividendes et splits pris en compte) afin d'assurer une comparaison cohérente dans le temps.
+- **Rendements simples** : les rendements journaliers sont calculés selon la formule arithmétique classique $R_t = \frac{P_t - P_{t-1}}{P_{t-1}}$.
+- **Dates communes (alignement)** : seules les dates où les trois séries (indice, instrument A et instrument B) sont simultanément disponibles sont conservées. Les valeurs manquantes ne sont pas interpolées.
+- **Jours non cotés** : les week-ends et jours fériés (ainsi que les décalages de calendrier entre places boursières) sont exclus lors de l'alignement sur les dates communes.
+- **Limites** : les résultats reposent sur des données historiques (ou d'exemple hors ligne pour les tests) qui ne constituent pas un conseil en investissement et ne tiennent pas compte des frais de courtage, de la fiscalité, du glissement (*slippage*) ni de la liquidité.
 
 ## Limites connues
 

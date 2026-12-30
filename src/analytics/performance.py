@@ -11,7 +11,7 @@ def daily_returns(wide_df: pd.DataFrame) -> pd.DataFrame:
 
     Issue #8 (Boris).
     """
-    raise NotImplementedError
+    return wide_df.pct_change().iloc[1:]
 
 
 def cumulative_performance(wide_df: pd.DataFrame) -> pd.DataFrame:
@@ -19,7 +19,7 @@ def cumulative_performance(wide_df: pd.DataFrame) -> pd.DataFrame:
 
     Issue #8 (Boris).
     """
-    raise NotImplementedError
+    return wide_df.div(wide_df.iloc[0]) - 1
 
 
 def base_100(wide_df: pd.DataFrame) -> pd.DataFrame:
@@ -27,7 +27,7 @@ def base_100(wide_df: pd.DataFrame) -> pd.DataFrame:
 
     Issue #8 (Boris).
     """
-    raise NotImplementedError
+    return 100 * wide_df.div(wide_df.iloc[0])
 
 
 def relative_performance(wide_df: pd.DataFrame, benchmark: str) -> pd.DataFrame:

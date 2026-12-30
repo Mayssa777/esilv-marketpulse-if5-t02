@@ -1,7 +1,6 @@
 """Parametres du projet MarketPulse.
 
-Les valeurs ci-dessous sont PROVISOIRES : elles reprennent l'exemple du cadrage
-(NASDAQ, Microsoft, NVIDIA) et seront remplacees par le choix valide par le prof.
+L'univers (NASDAQ, Microsoft, NVIDIA) est valide par le prof.
 """
 
 from datetime import date

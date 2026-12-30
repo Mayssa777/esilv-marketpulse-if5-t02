@@ -16,7 +16,9 @@ def load_sample(path: str) -> pd.DataFrame:
     Sortie : DataFrame long, ``date`` en type date, trie par ticker puis par date.
     Issue #5 (Mael).
     """
-    raise NotImplementedError
+    df = pd.read_csv(path, parse_dates=["date"])
+    df = df[["date", "ticker", "adj_close"]]
+    return df.sort_values(["ticker", "date"]).reset_index(drop=True)
 
 
 def fetch_yahoo(tickers: list[str], start: date, end: date) -> pd.DataFrame:

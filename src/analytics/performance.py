@@ -37,7 +37,9 @@ def relative_performance(wide_df: pd.DataFrame, benchmark: str) -> pd.DataFrame:
     Sortie : une colonne par instrument (hors indice), en points de pourcentage.
     Issue #9 (Boris).
     """
-    raise NotImplementedError
+    perf = cumulative_performance(wide_df)
+    instruments = perf.drop(columns=[benchmark])
+    return instruments.sub(perf[benchmark], axis=0) * 100
 
 
 def summary_table(wide_df: pd.DataFrame, benchmark: str) -> pd.DataFrame:
@@ -47,4 +49,14 @@ def summary_table(wide_df: pd.DataFrame, benchmark: str) -> pd.DataFrame:
     ecart face a l'indice (%, vide pour l'indice lui-meme).
     Issue #9 (Boris).
     """
-    raise NotImplementedError
+    cum_perf = cumulative_performance(wide_df).iloc[-1] * 100
+    mean_ret = daily_returns(wide_df).mean() * 100
+    rel_perf = relative_performance(wide_df, benchmark).iloc[-1].reindex(wide_df.columns)
+    return pd.DataFrame(
+        {
+            "Performance cumulée (%)": cum_perf,
+            "Rendement journalier moyen (%)": mean_ret,
+            "Écart face à l'indice (%)": rel_perf,
+        },
+        index=wide_df.columns,
+    )

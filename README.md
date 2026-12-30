@@ -13,9 +13,12 @@ Projet final du module Python, Git et Linux (ESILV A4, groupe IF5, équipe T02).
 
 | Rôle | Nom | Ticker Yahoo |
 |---|---|---|
-| Indice | à compléter après validation | |
-| Instrument A | à compléter après validation | |
-| Instrument B | à compléter après validation | |
+| Indice | NASDAQ Composite | `^IXIC` |
+| Instrument A | Microsoft | `MSFT` |
+| Instrument B | NVIDIA | `NVDA` |
+
+Période : du 1er décembre 2025 au 1er décembre 2026, en données quotidiennes. Les
+tickers et les dates se règlent dans `src/config.py`.
 
 ## Installation
 
@@ -57,7 +60,11 @@ Les tests n'utilisent que des données locales : aucun accès réseau.
 
 ## Source des données
 
-À compléter (issues #5 et #6).
+- **Yahoo Finance**, avec la bibliothèque `yfinance` : clôtures ajustées (`Adj Close`),
+  téléchargées à chaque lancement.
+- **Données d'exemple** : `data/sample/prices_sample.csv`, des valeurs fictives sur
+  quelques jours, pour les tests, l'option `--sample` et le repli si Yahoo ne répond
+  pas. La source utilisée est toujours affichée sur la page.
 
 ## Hypothèses financières
 
@@ -69,7 +76,17 @@ Les tests n'utilisent que des données locales : aucun accès réseau.
 
 ## Limites connues
 
-À compléter (issue #13).
+- **Dividendes** : l'indice `^IXIC` est un indice de prix, hors dividendes, alors que la
+  clôture ajustée des actions les inclut. L'écart face à l'indice est donc légèrement
+  favorable aux actions.
+- **Poids dans l'indice** : Microsoft et NVIDIA font partie du NASDAQ Composite. Leurs
+  mouvements font aussi bouger la référence, ce qui réduit l'écart mesuré.
+- **Yahoo Finance** : service gratuit, sans garantie de disponibilité. Les clôtures
+  ajustées peuvent être recalculées après un dividende ou une division d'actions, donc
+  les résultats peuvent varier légèrement d'un lancement à l'autre.
+- **Données d'exemple** : elles couvrent moins d'un mois, donc toutes les périodes
+  proposées affichent alors les mêmes dates.
+- **Période fixe** : les cours postérieurs au 1er décembre 2026 ne sont pas chargés.
 
 ## Équipe
 

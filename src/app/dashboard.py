@@ -47,16 +47,19 @@ def build_table(prices: pd.DataFrame) -> html.Table:
     """Affiche le resultat de summary_table, une ligne par serie."""
     summary = summary_table(prices, INDEX).rename(index=NAMES)
     header = html.Tr([html.Th(text, style=CELL_STYLE) for text in ["Série", *summary.columns]])
-    rows = [
-        html.Tr([html.Td(text, style=CELL_STYLE) for text in [name, *map(format_value, values)]])
-        for name, values in zip(summary.index, summary.to_numpy(), strict=True)
-    ]
+    rows = []
+    for name, values in summary.iterrows():
+        texts = [name, *(format_value(value, column) for column, value in values.items())]
+        rows.append(html.Tr([html.Td(text, style=CELL_STYLE) for text in texts]))
     return html.Table([html.Thead(header), html.Tbody(rows)], style={"borderCollapse": "collapse"})
 
 
-def format_value(value: float) -> str:
-    """Deux decimales, ou un tiret si la valeur est vide (ecart de l'indice)."""
-    return "-" if pd.isna(value) else f"{value:.2f}"
+def format_value(value: float, column: str) -> str:
+    """Deux decimales, trois pour le rendement journalier, un tiret si la valeur est vide."""
+    if pd.isna(value):
+        return "-"
+    decimals = 3 if "journalier" in column else 2
+    return f"{value:.{decimals}f}"
 
 
 def build_info(prices: pd.DataFrame, source_label: str) -> str:

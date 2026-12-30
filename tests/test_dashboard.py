@@ -106,6 +106,12 @@ def test_table_shows_one_row_per_series(prices):
     ]
 
 
+def test_daily_return_has_three_decimals():
+    assert dashboard.format_value(0.0234, "Rendement journalier moyen (%)") == "0.023"
+    assert dashboard.format_value(12.346, "Performance cumulée (%)") == "12.35"
+    assert dashboard.format_value(float("nan"), "Écart face à l'indice (%)") == "-"
+
+
 def test_messages_for_sample_data_and_quality(prices, monkeypatch):
     monkeypatch.setattr(dashboard, "check_quality", lambda df: ["Trop peu de dates"])
     texts = [message.children for message in dashboard.build_messages(prices, LABEL)]

@@ -42,7 +42,9 @@ ouvrir le port 8050 depuis l'onglet « Ports ». `Ctrl+C` arrête l'application.
 Si Yahoo Finance ne répond pas, l'application passe aux données d'exemple et
 l'affiche sur la page.
 
-Capture du dashboard : à ajouter.
+Capture du dashboard avec les données d'exemple :
+
+![Dashboard MarketPulse avec les données d'exemple](docs/dashboard.png)
 
 ## Tests et contrôles qualité
 
